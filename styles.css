@@ -686,6 +686,16 @@ a { color: inherit; text-decoration: none; }
 }
 .social-links { display: flex; gap: 35px; margin-top: 55px; }
 .social-links a { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.social-links .resume-download {
+  padding: 14px 22px;
+  border: 1px solid var(--red);
+  transition: background .2s, color .2s;
+}
+.social-links .resume-download:hover,
+.social-links .resume-download:focus-visible {
+  color: var(--ink);
+  background: var(--red);
+}
 
 footer {
   height: 180px;
@@ -809,16 +819,18 @@ footer p { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
   .feature-stamp { right: 20px; top: 35px; width: 120px; height: 120px; }
   .feature-stamp b { font-size: 38px; }
 
-  .big-stat { grid-template-columns: 1fr; min-height: 520px; padding: 35px 25px; }
-  .big-stat h3 { font-size: 82px; }
-  .big-stat-copy { justify-self: start; }
+  .big-stat { grid-template-columns: minmax(0, 1fr); min-height: 520px; padding: 35px 25px; }
+  .big-stat > div { min-width: 0; }
+  .big-stat h3 { font-size: clamp(42px, calc(18.4vw - 17px), 60px); }
+  .big-stat-copy { max-width: 100%; justify-self: start; }
   .achievement-grid { grid-template-columns: 1fr; }
   .achievement-card { border: 1px solid var(--line); border-bottom: 0; }
   .achievement-card:last-child { border-bottom: 1px solid var(--line); }
 
-  .future-story { grid-template-columns: 1fr; }
-  .future-image { height: 430px; }
-  .future-copy { max-width: none; margin: -70px 20px 0; }
+  .future-story { grid-template-columns: minmax(0, 1fr); }
+  .future-image { height: 430px; min-width: 0; }
+  .future-copy { max-width: none; margin: -70px 20px 0; padding: 35px 25px; }
+  .future-copy h3 { font-size: clamp(38px, 12vw, 58px); }
 
   .projects-showcase { margin: 70px -20px 0; padding: 55px 20px; }
   .projects-heading { grid-template-columns: 1fr; gap: 20px; }
@@ -833,6 +845,6 @@ footer p { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
   .next-cta h3 { font-size: 72px; }
   .next-cta a { justify-self: start; }
   .contact { min-height: 430px; }
-  .contact > a { font-size: 37px; }
+  .contact > a { font-size: clamp(28px, 9vw, 37px); }
   footer { height: 150px; }
 }
